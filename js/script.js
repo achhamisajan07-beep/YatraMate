@@ -426,41 +426,17 @@ function getOverpassQuery(origin, destination) {
   var destinationLat = destination.lat.toFixed(6);
   var destinationLng = destination.lng.toFixed(6);
   return "[out:json][timeout:20];\n" +
-    "node(around:1200," + originLat + "," + originLng + ")[\"highway\"=\"bus_stop\"]->.originBus;\n" +
-    "node(around:1200," + originLat + "," + originLng + ")[\"public_transport\"=\"platform\"]->.originPlatform;\n" +
-    "node(around:1200," + originLat + "," + originLng + ")[\"public_transport\"=\"stop_position\"]->.originPosition;\n" +
-    "node(around:1200," + originLat + "," + originLng + ")[\"amenity\"=\"bus_station\"]->.originStation;\n" +
-    "(.originBus;.originPlatform;.originPosition;.originStation;)->.originStops;\n" +
-    "node(around:1200," + destinationLat + "," + destinationLng + ")[\"highway\"=\"bus_stop\"]->.destinationBus;\n" +
-    "node(around:1200," + destinationLat + "," + destinationLng + ")[\"public_transport\"=\"platform\"]->.destinationPlatform;\n" +
-    "node(around:1200," + destinationLat + "," + destinationLng + ")[\"public_transport\"=\"stop_position\"]->.destinationPosition;\n" +
-    "node(around:1200," + destinationLat + "," + destinationLng + ")[\"amenity\"=\"bus_station\"]->.destinationStation;\n" +
-    "(.destinationBus;.destinationPlatform;.destinationPosition;.destinationStation;)->.destinationStops;\n" +
-    "rel(bn.originStops)[\"route\"=\"bus\"]->.originRoutes;\n" +
-    "rel(bn.destinationStops)[\"route\"=\"bus\"]->.destinationRoutes;\n" +
-    "node(r.originRoutes)[\"highway\"=\"bus_stop\"]->.originRouteBus;\n" +
-    "node(r.originRoutes)[\"public_transport\"=\"platform\"]->.originRoutePlatform;\n" +
-    "node(r.originRoutes)[\"public_transport\"=\"stop_position\"]->.originRoutePosition;\n" +
-    "node(r.originRoutes)[\"amenity\"=\"bus_station\"]->.originRouteStation;\n" +
-    "(.originRouteBus;.originRoutePlatform;.originRoutePosition;.originRouteStation;)->.originRouteStops;\n" +
-    "node(around.originRouteStops:200)->.nearOriginRouteNodes;\n" +
-    "rel(bn.nearOriginRouteNodes)[\"route\"=\"bus\"]->.nearOriginRoutes;\n" +
-    "node(r.destinationRoutes)[\"highway\"=\"bus_stop\"]->.destinationRouteBus;\n" +
-    "node(r.destinationRoutes)[\"public_transport\"=\"platform\"]->.destinationRoutePlatform;\n" +
-    "node(r.destinationRoutes)[\"public_transport\"=\"stop_position\"]->.destinationRoutePosition;\n" +
-    "node(r.destinationRoutes)[\"amenity\"=\"bus_station\"]->.destinationRouteStation;\n" +
-    "(.destinationRouteBus;.destinationRoutePlatform;.destinationRoutePosition;.destinationRouteStation;)->.destinationRouteStops;\n" +
-    "node(around.destinationRouteStops:200)->.nearDestinationRouteNodes;\n" +
-    "rel(bn.nearDestinationRouteNodes)[\"route\"=\"bus\"]->.nearDestinationRoutes;\n" +
-    "rel(bn.originRouteStops)[\"route\"=\"bus\"]->.originTransfers;\n" +
-    "rel(bn.destinationRouteStops)[\"route\"=\"bus\"]->.destinationTransfers;\n" +
-    "(.originRoutes;.destinationRoutes;.nearOriginRoutes;.nearDestinationRoutes;.originTransfers;.destinationTransfers;)->.allRoutes;\n" +
-    "node(r.allRoutes)[\"highway\"=\"bus_stop\"]->.routeBusStops;\n" +
-    "node(r.allRoutes)[\"public_transport\"=\"platform\"]->.routePlatforms;\n" +
-    "node(r.allRoutes)[\"public_transport\"=\"stop_position\"]->.routePositions;\n" +
-    "node(r.allRoutes)[\"amenity\"=\"bus_station\"]->.routeStations;\n" +
-    "(.routeBusStops;.routePlatforms;.routePositions;.routeStations;.originStops;.destinationStops;)->.allStops;\n" +
-    ".allRoutes out body;\n" +
+    "(node(around:1200," + originLat + "," + originLng + ")[~\"^(highway|public_transport|amenity)$\"~\"^(bus_stop|platform|stop_position|bus_station)$\"];" +
+    "node(around:1200," + destinationLat + "," + destinationLng + ")[~\"^(highway|public_transport|amenity)$\"~\"^(bus_stop|platform|stop_position|bus_station)$\"];" +
+    ")->.nearbyStops;\n" +
+    "rel(bn.nearbyStops)[\"route\"=\"bus\"]->.directRoutes;\n" +
+    "node(r.directRoutes)[~\"^(highway|public_transport|amenity)$\"~\"^(bus_stop|platform|stop_position|bus_station)$\"]->.directRouteStops;\n" +
+    "node(around.directRouteStops:200)->.nearTransferStops;\n" +
+    "rel(bn.nearTransferStops)[\"route\"=\"bus\"]->.connectedRoutes;\n" +
+    "(.directRoutes;.connectedRoutes;)->.routes;\n" +
+    "node(r.routes)[~\"^(highway|public_transport|amenity)$\"~\"^(bus_stop|platform|stop_position|bus_station)$\"]->.routeStops;\n" +
+    "(.nearbyStops;.routeStops;)->.allStops;\n" +
+    ".routes out body;\n" +
     ".allStops out body;";
 }
 
