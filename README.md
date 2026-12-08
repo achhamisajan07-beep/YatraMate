@@ -77,5 +77,4 @@ For each segment, the Routes page multiplies the straight-line distance between 
 
 Student Name: Sajan Achhami  
 Course: BScSE  
-Semester: L4 SEM1  
-University Roll No: 2625783
+Semester: L4 SEM1
