@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YatraMate Routes</title>
+  <meta name="description" content="Browse YatraMate's sample Kathmandu Valley bus routes.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo">YatraMate</div>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="routes.html" aria-current="page">Routes</a>
+        <a href="about.html">About</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <h1>All Routes</h1>
+    <p>Browse the sample bus routes available in this Kathmandu Valley demo.</p>
+    <label for="searchBox">Search routes or places</label>
+    <input type="text" id="searchBox" placeholder="Type a route name or place">
+    <p id="noRoutesMessage" class="empty-state" hidden>No sample routes match your search.</p>
+    <div id="routeList"></div>
+  </main>
+
+  <footer>
+    <p>YatraMate - Plan your journey by public transport in Nepal</p>
+    <p>Student Project | Name: Sajan Achhami | Class: BScSE, L4 SEM1 | Roll No: 2625783</p>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

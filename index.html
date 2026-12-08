@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YatraMate</title>
+  <meta name="description" content="Plan bus journeys in Nepal with mapped routes, boarding stops and transfers using YatraMate.">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    onerror="this.onerror=null;this.href='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css'">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo">YatraMate</div>
+      <div class="nav-links">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="routes.html">Routes</a>
+        <a href="about.html">About</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="planner-page">
+    <section class="hero">
+      <p class="tagline">PUBLIC TRANSPORT · NEPAL</p>
+      <h1>Plan a bus journey</h1>
+      <p>Enter where you're going. Get the buses to take, where to board, and where to change.</p>
+      <p class="demo-note">OpenStreetMap coverage varies. Walking is approximate; fares and timetables are not provided.</p>
+    </section>
+
+    <section class="search-section">
+      <div class="search-field">
+        <label for="startInput">Starting Point</label>
+        <input type="text" id="startInput" list="placesList" placeholder="Type starting point">
+      </div>
+      <div class="search-field">
+        <label for="endInput">Destination</label>
+        <input type="text" id="endInput" list="placesList" placeholder="Type destination">
+      </div>
+      <datalist id="placesList"></datalist>
+      <p class="search-note">Suggestions are local. Search sends place names to Nominatim and coordinates to Overpass; results can include bus changes at nearby mapped stops.</p>
+      <div class="search-actions">
+        <button type="button" id="searchBtn">Find my journey</button>
+        <button type="button" id="swapBtn">Swap</button>
+      </div>
+      <p id="errorMsg" aria-live="polite"></p>
+    </section>
+
+    <div id="results"></div>
+
+    <details id="mapDisclosure" class="map-disclosure">
+      <summary>
+        <span>Journey map</span>
+        <span class="map-hint">Optional overview of your selected journey</span>
+      </summary>
+      <div id="map" role="region" aria-label="Interactive journey map"></div>
+    </details>
+  </main>
+
+  <footer>
+    <p>YatraMate - Plan your journey by public transport in Nepal</p>
+    <p>Student Project | Name: Sajan Achhami | Class: BScSE, L4 SEM1 | Roll No: 2625783</p>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js'"></script>
+  <script src="js/data.js"></script>
+  <script src="js/nepal-places.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

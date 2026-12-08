@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About YatraMate</title>
+  <meta name="description" content="Learn how YatraMate builds transfer-aware bus journeys from mapped OpenStreetMap data.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo">YatraMate</div>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="routes.html">Routes</a>
+        <a href="about.html" aria-current="page">About</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <p>YatraMate builds candidate bus journeys between locations in Nepal using bus route relations mapped in OpenStreetMap. Route data is community-maintained and may be incomplete, outdated or unavailable for a particular journey.</p>
+
+    <section>
+      <h2>The Problem It Solves</h2>
+      <p>YatraMate geocodes the submitted locations, finds nearby mapped bus stops, and connects bus route relations through shared or nearby stops. Each result shows where to board, where to get off, and where to transfer.</p>
+    </section>
+
+    <section>
+      <h2>How to Use YatraMate</h2>
+      <ol>
+        <li>Type or choose a starting point and destination in Nepal.</li>
+        <li>Press Find my journey. Place names are sent to Nominatim only after you submit.</li>
+        <li>Review the suggested bus legs, boarding and alighting stops, and any transfer walk; inspect the stops and route lines on the map. Dashed lines are approximate connections between stops, not street directions.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Data Limits</h2>
+      <p>Journeys use mapped route relations only, follow their recorded stop order, and are limited to stops within 1.2 km of the start and destination, transfers within 200 m, and at most three transfers. The search is bounded, so missing results do not prove that no bus service exists. Walking distances are straight-line estimates, not walking directions. OpenStreetMap does not generally provide reliable fares or timetables; YatraMate does not invent routes or service details.</p>
+    </section>
+
+    <section>
+      <h2>Technologies Used</h2>
+      <p>HTML, CSS, JavaScript, Leaflet, OpenStreetMap</p>
+    </section>
+
+    <section>
+      <h2>Place Name Data</h2>
+      <p>The searchable place list includes GeoNames Nepal populated-place and administrative-division records, provided under the <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 License</a>. Source: <a href="https://download.geonames.org/export/dump/NP.zip">GeoNames Nepal data</a>. The data is provided as-is and may be incomplete or out of date.</p>
+    </section>
+
+    <p class="demo-note">The Routes page is a separate Kathmandu Valley sample. Do not treat those example services or estimates as live transit information.</p>
+  </main>
+
+  <footer>
+    <p>YatraMate - Plan your journey by public transport in Nepal</p>
+    <p>Student Project | Name: Sajan Achhami | Class: BScSE, L4 SEM1 | Roll No: 2625783</p>
+  </footer>
+</body>
+</html>
