@@ -1,6 +1,6 @@
 # YatraMate
 
-YatraMate builds candidate bus journeys between locations in Nepal using bus route relations mapped in OpenStreetMap. It uses public map and geocoding services; it does not have an authoritative transit feed.
+YatraMate is a web-based planner for bus journeys in Nepal. It builds candidate routes between locations from community-mapped OpenStreetMap transit data; it is not an authoritative transit feed.
 
 ## Features
 
